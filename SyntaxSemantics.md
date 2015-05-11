@@ -43,7 +43,22 @@ It is my humble opinion that the imperative-style syntax is inherently more read
 
 ## Push vs Pull
 
-**TODO**
+There are two general techniques for implementing FRP systems, "push" and "pull" (or both combined), as outlined in [Push-pull functional reactive programming](http://conal.net/papers/push-pull-frp/). In some cases this can just be viewed as an implementation detail, but it can also have implications for the semantics of the language.
+
+Our design is based on a "push" model. This means that updates (step value changes and events) are "pushed" forward to downstream functions. A "pull" model can potentially save work by avoiding computing values that aren't needed (a sort of laziness), but also seems to introduce the potential for time and space leaks. A "pull" model is also necessary if one allows the notion of continuously-changing value streams, but we don't allow those. There are strong arguments for both approaches, but ultimately a push-based implementation seemed simpler and more robust to us.
+
+## Sampling Rates
+
+The `integral` function brings up interesting semantic questions and deserves special attention. How does it decide at what "sampling rate" to integrate? Should its output a continuous or step value?
+
+First of all, we reject the notion of continuously-varying values for our language, so the output value of `integral` must have step-stream temporality.
+
+What about the the "sampling rate"? We reject the idea of having some sort of hard-coded global tick time or sampling rate. Instead, the definition of the `integral` function or its inputs must determine the rate/points it chooses to sample its argument, and update its output at. There are multiple options, and we can define built-in functions to implement each of them if we want:
+
+**LEFT OFF HERE**
+- sample at each input change, update output at each input change. generally bad idea
+- sample at fixed rate determined by constant argument
+- sample at points in time determined by extra event-stream argument
 
 # Design TODOs
 
