@@ -7,9 +7,9 @@ Values are of different kinds of temporality, which will we abbreviate "tempo". 
 - step stream - conceptually value "exists" at all points in time, changing with distinct jumps. usually known as "behaviors" or "signals" in the FRP literature
 - event stream - conceptually value only "exists" at specific (countable) points in time
 
-There are NOT fully-continuously-varying values, not even conceptually, unlike some FRP systems.
+We do **not** support a notion of fully-continuously-varying values, unlike some FRP systems.
 
-The type system (strings, numbers, etc.) is independent of the kinds of temporality. The type system should probably be a thin layer on top of the underlying JS type system, for simplicity, performance, and interop with plain JS.
+The type system (strings, numbers, etc.) is independent of the kinds of temporality. The type system should probably be a thin layer on top of the underlying JS type system, for simplicity, performance, and interoperability with plain JS.
 
 We can refer to a combination of temporality plus type as a "tempotype". Examples of tempotypes are "boolean step stream", "string event stream", "number constant".
 
