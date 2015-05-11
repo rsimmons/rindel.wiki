@@ -62,6 +62,7 @@ What about the the "sampling rate"? We reject the idea of having some sort of ha
 
 # Design TODOs
 
+- what are semantics of applying a step-stream function value? I have notes on this somewhere, need to make sure it makes sense
 - syntax for procs that return event-streams?
 - ```on CONDITION become NEWEXPR```
  - Is it OK to allow CONDITION to be a stepwise bool stream? (not just an event stream?) Seems OK.
