@@ -65,6 +65,7 @@ What about the the "sampling rate"? We reject the idea of having some sort of ha
 - what are semantics of applying a step-stream function value? I have notes on this somewhere, need to make sure it makes sense
 - syntax for procs that return event-streams?
 - ```on CONDITION become NEWEXPR```
+ - could we change syntax drastically so as to group all the conditions/newexprs together rather than having them be listed randomly with bindings?
  - Is it OK to allow CONDITION to be a stepwise bool stream? (not just an event stream?) Seems OK.
  - If CONDITION is an event-stream-valued expression, can we add syntax to allow binding the event-value to a name?
  - It seems like current proc must be completely "deactivated"? If so, how do we handle NEWEXPR referring to names defined in the same proc? It is safe only to "sample" the current values of streams, but what do we do syntax-wise? It seems like we can have a sample() function but since its such a common case, should we have special syntax?
