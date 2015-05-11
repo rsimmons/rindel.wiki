@@ -17,13 +17,13 @@ We can refer to a combination of temporality plus type as a "tempotype". Example
 
 Our "functions" have different meaning than normal languages. In the general case, they map streams to streams. In some FRP literature these are known as "signal functions".
 
-We might use the ```proc``` keyword to define them, short for "process", to distinguish them from functions found in other languages. Other synonyms we might casually use for functions are: box, node, network (if defined in terms of combining other functions).
+We might use the `proc` keyword to define them, short for "process", to distinguish them from functions found in other languages. Other synonyms we might casually use for functions are: box, node, network (if defined in terms of combining other functions).
 
 We will probably do type inference at compile time. Until that's in place, incorrectly typed programs can just assert/crash.
 
-Just as functions may require certain arguments to be of certain types, they may also require arguments to be of certain temporality, including constant. The ```+``` function naturally work on any combination of constant and step-stream arguments, but not naturally on event-streams.
+Just as functions may require certain arguments to be of certain types, they may also require arguments to be of certain temporality, including constant. The `+` function naturally work on any combination of constant and step-stream arguments, but not naturally on event-streams.
 
-I'm leaning towards all functions being "pure" in the sense that their outputs are perfectly determined by their inputs. i.e. no hidden side effects or i/o. Note that this doesn't mean functions are stateless; ```integral``` is stateful but pure. ```+``` is stateless and pure.
+I'm leaning towards all functions being "pure" in the sense that their outputs are perfectly determined by their inputs. i.e. no hidden side effects or i/o. Note that this doesn't mean functions are stateless; `integral` is stateful but pure. `+` is stateless and pure.
 
 ## Notions of Time
 
@@ -35,14 +35,26 @@ Not all stream values and functions start when the program first starts. They ma
 
 When a function is invoked/starts, it "views" its input streams only from that point forward. It can't look back in time at the history of its input streams. It has a "relative" view of its input streams; as far as it knows, they started when it started. So say we have F that takes stream A as input and outputs stream B. If F starts at time t measured relative to stream A, then time t in stream A will correspond to time 0 of stream B. This means that the compiler/runtime does some tracking of "start times" and shifting of time values passed to function implementations to maintain this relative view.
 
-**explain "push" vs. "pull"**
+## Function Application Syntax
 
-**function application syntax, no currying**
+We intentionally choose the function application syntax `f(a, b)` typically found in imperative languages instead of `f a b` typically found in declarative/functional languages, despite that fact that our language is declarative.
 
-## Design TODOs
+It is my humble opinion that the imperative-style syntax is inherently more readable, since the function name is clearly distinguished from the parameter expressions, and that this improvement in readability outweighs the benefit of allowing partial application. I see partial application as a sort of "cute trick" that's more confusing than it's worth. It only works with a prefix of the argument list, and gets translated to a lambda abstraction by compilers anyways.
+
+## Push vs Pull
+
+**TODO**
+
+# Design TODOs
 
 - syntax for procs that return event-streams?
 - ```on CONDITION become NEWEXPR```
  - Is it OK to allow CONDITION to be a stepwise bool stream? (not just an event stream?) Seems OK.
  - If CONDITION is an event-stream-valued expression, can we add syntax to allow binding the event-value to a name?
  - It seems like current proc must be completely "deactivated"? If so, how do we handle NEWEXPR referring to names defined in the same proc? It is safe only to "sample" the current values of streams, but what do we do syntax-wise? It seems like we can have a sample() function but since its such a common case, should we have special syntax?
+
+# References
+
+- [Functional Reactive Animation](http://conal.net/papers/icfp97/)
+- [Push-pull functional reactive programming](http://conal.net/papers/push-pull-frp/)
+- [Keeping Calm in the Face of Change](http://www.cs.nott.ac.uk/~nhn/Publications/hosc2011.pdf)
