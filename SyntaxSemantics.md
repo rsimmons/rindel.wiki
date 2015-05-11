@@ -5,7 +5,7 @@
 Values are of different kinds of temporality, which will we abbreviate "tempo". The possible temporalities are:
 - constant
 - step stream - conceptually value "exists" at all points in time, changing with distinct jumps. usually known as "behaviors" or "signals" in the FRP literature
-- event stream - conceptually value only "exists" at specific (countable) points in time
+- event stream - conceptually value only "exists" at specific (countable) points in time. in the FRP literature, the name "event" is often used to refer to an entire stream of events
 
 We do **not** support a notion of fully-continuously-varying values, unlike some FRP systems.
 
