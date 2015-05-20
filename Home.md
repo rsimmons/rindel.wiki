@@ -4,4 +4,4 @@ Welcome to the temporal-splendor wiki!
 
 [Code examples in hypothetical language](https://github.com/rsimmons/temporal-splendor/wiki/LangExamples)
 
-[How programs relate to time](https://github.com/rsimmons/temporal-splendor/wiki/HowProgramsRelateToTime)
+[How programs relate to time](https://github.com/rsimmons/temporal-splendor/wiki/HowProgramsRelateToTime) (not specific to this project, generally applicable observations)
